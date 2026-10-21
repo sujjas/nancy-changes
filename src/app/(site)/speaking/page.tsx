@@ -3,7 +3,7 @@ import CtaSection from '@/components/CtaSection';
 import FormatsAccordion from '@/components/FormatsAccordion';
 
 const VIDEOS = [
-  { id: 'gEmqIqGgY_4', title: 'Anchoring — BBC World News' },
+  { id: 'gEmqlqGgY_4', title: 'Anchoring — BBC World News' },
   { id: '0rFiStjv7k0', title: 'Anchoring — BBC World News' },
   { id: 'wPO2Sa5VoL8', title: 'EBRD Annual Meeting 2026' },
   { id: '-SLKbUfJ7dk', title: 'Africa’s Digital Transformation Panel (2025)' },
