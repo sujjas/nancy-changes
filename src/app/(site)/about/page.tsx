@@ -17,7 +17,7 @@ export default function AboutPage() {
           </div>
         </div></div>
         {/* TODO: Replace /Nancy07.jpg with Nancy's BBC studio/on-air photo once supplied (still outstanding per her 9 Jul 2026 email). */}
-        <div className="about-hero-img"><img src="/Nancy07.jpg" alt="Nancy Kacungira" /></div>
+        <div className="about-hero-img"><img src="/nancy-bbc-studio.jpg" alt="Nancy Kacungira at the BBC News presenting desk" /></div>
       </section>
 
       <section className="section-white"><div className="container bio-section">
