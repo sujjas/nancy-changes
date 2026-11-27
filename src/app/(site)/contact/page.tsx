@@ -40,7 +40,7 @@ export default function ContactPage() {
           </div>
         </div>
         <div className="contact-form-wrapper">
-          <h2 className="form-title">Tell me about your event</h2>
+          <h2 className="form-title">Tell me about you</h2>
           <p className="form-subtitle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{width:'14px',height:'14px',verticalAlign:'middle',marginRight:'5px'}}>
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>

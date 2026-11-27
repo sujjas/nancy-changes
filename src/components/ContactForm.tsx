@@ -70,7 +70,7 @@ export default function ContactForm() {
       </div>
       <div className="form-group">
         <label className="form-label">Message</label>
-        <textarea name="message" className="form-textarea" placeholder="Tell us about your event..." value={form.message} onChange={handleChange}></textarea>
+        <textarea name="message" className="form-textarea" placeholder="Tell me what you need…" value={form.message} onChange={handleChange}></textarea>
       </div>
       {status === 'error' && (
         <p style={{color:'#c0392b',fontSize:'0.875rem',marginBottom:'0.5rem'}}>Something went wrong. Please try again or email directly.</p>
