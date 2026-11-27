@@ -1,6 +1,15 @@
 import { Resend } from 'resend';
 import { NextRequest, NextResponse } from 'next/server';
 
+// Resend only accepts a `from` on a domain verified in the Resend account.
+// nancykacungira.com is not verified yet (no resend._domainkey DNS record), so
+// we fall back to Resend's shared sandbox sender, which delivers reliably only
+// to the Resend account owner. Once the domain is verified, set
+// CONTACT_FROM_EMAIL in Vercel (e.g. 'Website Enquiry <enquiries@nancykacungira.com>')
+// — no code change or redeploy needed.
+const FROM_ADDRESS =
+  process.env.CONTACT_FROM_EMAIL || 'Website Enquiry <onboarding@resend.dev>';
+
 export async function POST(req: NextRequest) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   const body = await req.json();
@@ -8,7 +17,7 @@ export async function POST(req: NextRequest) {
 
   try {
     await resend.emails.send({
-      from: 'Website Enquiry <onboarding@resend.dev>',
+      from: FROM_ADDRESS,
       to: 'info@nancykacungira.com',
       replyTo: email,
       subject: `New Enquiry: ${enquiryType || 'General'} — ${firstName} ${lastName}`,
@@ -26,6 +35,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    // Without this, a rejected sender domain or expired key fails silently and
+    // enquiries are lost with no trace in the Vercel logs.
+    console.error('[contact] Resend send failed:', error);
     return NextResponse.json({ success: false, error: 'Failed to send email.' }, { status: 500 });
   }
 }
